@@ -1,0 +1,2895 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 FENIX 1.9 CORREGIDO - Sistema Simplificado y Funcional</title>
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+    
+    <!-- Firebase Configuration -->
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyAEB1xiIH_wUolK8NAJcklIfRV33QoBDuM",
+            authDomain: "fenix-restaurant.firebaseapp.com",
+            projectId: "fenix-restaurant",
+            storageBucket: "fenix-restaurant.firebasestorage.app",
+            messagingSenderId: "524323029352",
+            appId: "1:524323029352:web:ca411d7dbe39b74dcdd6dd"
+        };
+
+        try {
+            const app = firebase.initializeApp(firebaseConfig);
+            const db = firebase.firestore();
+            window.db = db;
+            window.firebase = firebase;
+            console.log('✅ Firebase inicializado correctamente');
+        } catch (error) {
+            console.error('❌ Error inicializando Firebase:', error);
+            window.db = null;
+            window.firebase = null;
+        }
+    </script>
+    
+    <style>
+        :root {
+            /* Colores principales (TEMA VERDE - POR DEFECTO) */
+            --primary-color: #10b981;
+            --primary-hover: #059669;
+            --secondary-color: #6b7280;
+            --danger-color: #ef4444;
+            --warning-color: #f59e0b;
+            --success-color: #10b981;
+            --neutral-50: #f9fafb;
+            --neutral-100: #f3f4f6;
+            --neutral-200: #e5e7eb;
+            --neutral-300: #d1d5db;
+            --neutral-600: #4b5563;
+            --neutral-700: #374151;
+            --neutral-800: #1f2937;
+            --neutral-900: #111827;
+            --bg-primary: var(--neutral-50);
+            --bg-secondary: white;
+            --bg-tertiary: var(--neutral-100);
+            --text-primary: var(--neutral-900);
+            --text-secondary: var(--neutral-700);
+            --text-muted: var(--neutral-600);
+            --border-color: var(--neutral-200);
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --border-radius: 8px;
+            --shadow: 0 1px 3px 0 var(--shadow-color), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px var(--shadow-color), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .dark-theme {
+            --bg-primary: #111827;
+            --bg-secondary: #1f2937;
+            --bg-tertiary: #374151;
+            --text-primary: #f9fafb;
+            --text-secondary: #e5e7eb;
+            --text-muted: #9ca3af;
+            --border-color: #4b5563;
+            --shadow-color: rgba(0, 0, 0, 0.3);
+        }
+
+        .blue-theme {
+            --primary-color: #3b82f6;
+            --primary-hover: #2563eb;
+            --success-color: #3b82f6;
+        }
+
+        .purple-theme {
+            --primary-color: #8b5cf6;
+            --primary-hover: #7c3aed;
+            --success-color: #8b5cf6;
+        }
+
+        .orange-theme {
+            --primary-color: #f97316;
+            --primary-hover: #ea580c;
+            --success-color: #f97316;
+        }
+
+        .pink-theme {
+            --primary-color: #ec4899;
+            --primary-hover: #db2777;
+            --success-color: #ec4899;
+        }
+
+        .blue-theme {
+            --primary-color: #3b82f6;
+            --primary-hover: #2563eb;
+            --success-color: #3b82f6;
+        }
+
+        .purple-theme {
+            --primary-color: #8b5cf6;
+            --primary-hover: #7c3aed;
+            --success-color: #8b5cf6;
+        }
+
+        .orange-theme {
+            --primary-color: #f97316;
+            --primary-hover: #ea580c;
+            --success-color: #f97316;
+        }
+
+        .pink-theme {
+            --primary-color: #ec4899;
+            --primary-hover: #db2777;
+            --success-color: #ec4899;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .nav-container {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 1rem;
+        }
+
+        .nav-item {
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            transition: all 0.3s ease;
+            color: var(--text-secondary);
+        }
+
+        .nav-item:hover {
+            background: var(--bg-tertiary);
+            color: var(--primary-color);
+        }
+
+        .nav-item.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .view {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .view-header {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .view-header h2 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Panels */
+        .panel {
+            background: var(--bg-secondary);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .panel-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 1rem 1.5rem;
+            font-weight: 600;
+        }
+
+        .panel-body {
+            padding: 1.5rem;
+        }
+
+        .panel-section {
+            background: var(--bg-secondary);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+        }
+
+        /* Tarjetas de permisos */
+        .permiso-usuario-card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Estilos para temas de selección */
+        .tema-card:hover {
+            border: 2px solid white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        /* Buttons */
+        .btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: var(--secondary-color);
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .btn-danger {
+            background: var(--danger-color);
+        }
+
+        .btn-danger:hover {
+            background: #dc3545;
+        }
+
+        .btn-warning {
+            background: var(--warning-color);
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: #e0a800;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        select.form-control {
+            cursor: pointer;
+        }
+
+        /* Tables */
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .table th,
+        .table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .table th {
+            background: var(--bg-tertiary);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .table tbody tr:hover {
+            background: var(--bg-tertiary);
+        }
+
+        /* Status Badges */
+        .badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .badge-success {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .badge-warning {
+            background: var(--warning-color);
+            color: white;
+        }
+
+        .badge-danger {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        .badge-secondary {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        /* Grid Layout */
+        .grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+
+        .grid-4 {
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        }
+
+        /* Dashboard Mesas */
+        .mesas-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .mesa-card {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--border-radius);
+            font-weight: bold;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid;
+            position: relative;
+        }
+
+        .mesa-activa {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            border-color: #047857;
+        }
+
+        .mesa-activa:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3);
+        }
+
+        .mesa-libre {
+            background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+            color: var(--neutral-700);
+            border-color: var(--neutral-300);
+        }
+
+        .mesa-libre:hover {
+            background: linear-gradient(135deg, #e5e7eb, #d1d5db);
+        }
+
+        .mesa-ocupada {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+            border-color: #b45309;
+        }
+
+        .mesa-ocupada:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.3);
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 0.75rem 1.5rem;
+            background: var(--bg-tertiary);
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .tab.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .tab:hover:not(.active) {
+            background: var(--neutral-200);
+        }
+
+        /* Loading */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            flex-direction: column;
+        }
+
+        .spinner {
+            border: 4px solid var(--neutral-200);
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Login Form */
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+        }
+
+        .login-form {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-lg);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-form h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        /* Debug Panel */
+        .debug-panel {
+            position: fixed;
+            bottom: 0;
+            right: 0;
+            width: 300px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+            max-height: 200px;
+            overflow-y: auto;
+            font-size: 0.8rem;
+            z-index: 1000;
+        }
+
+        .debug-header {
+            background: var(--neutral-100);
+            padding: 0.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .debug-content {
+            padding: 0.5rem;
+            display: none;
+        }
+
+        .debug-content.active {
+            display: block;
+        }
+
+        .debug-item {
+            margin-bottom: 0.25rem;
+            padding: 0.25rem;
+            background: var(--bg-tertiary);
+            border-radius: 3px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .grid-2,
+            .grid-3,
+            .grid-4 {
+                grid-template-columns: 1fr;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+
+            .mesas-container {
+                grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            }
+        }
+    </style>
+    
+    <!-- PWA GUARDIAN - Configuración mínima -->
+    <meta name="theme-color" content="#10b981">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="FENIX">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+
+<body>
+    <!-- Loader -->
+    <div id="loader" class="loader">
+        <div class="spinner"></div>
+        <p>Cargando FENIX Restaurant System...</p>
+    </div>
+
+    <!-- Login Container -->
+    <div id="loginContainer" class="login-container" style="display: none;">
+        <div class="login-form">
+            <h2>🚀 FENIX Restaurant</h2>
+            <div class="form-group">
+                <label class="form-label">Usuario:</label>
+                <input type="text" id="loginUser" class="form-control" placeholder="admin, mesero, cocinera">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Contraseña:</label>
+                <input type="password" id="loginPass" class="form-control" placeholder="••••••••">
+            </div>
+            <button onclick="login()" class="btn" style="width: 100%; margin-top: 1rem;">Ingresar</button>
+            <div style="margin-top: 1rem; font-size: 0.9rem; color: var(--neutral-600); text-align: center;">
+                <strong>Sistema de autenticación seguro</strong><br>
+                <small>Contacte al administrador para credenciales</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div id="navContainer" class="nav-container" style="display: none;">
+        <div class="nav">
+            <div class="logo">🚀 FENIX Restaurant</div>
+            <ul class="nav-menu">
+                <li class="nav-item active" data-view="dashboard">📊 Dashboard</li>
+                <li class="nav-item" data-view="comandas">📋 Comandas</li>
+                <li class="nav-item" data-view="cocina">👩‍🍳 Cocina</li>
+                <li class="nav-item" data-view="cuentas">💰 Cuentas</li>
+                <li class="nav-item" data-view="menu">🍽️ Menú</li>
+                <li class="nav-item" data-view="informes">📈 Informes</li>
+                <li class="nav-item" data-view="configuracion">⚙️ Config</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div id="mainContainer" class="container" style="display: none;">
+
+        <!-- ============ DASHBOARD ============ -->
+        <div id="dashboardView" class="view active">
+            <div class="view-header">
+                <h2>📊 Dashboard</h2>
+                <p>Sistema de gestión de restaurante FENIX</p>
+            </div>
+
+            <div class="panel-section">
+                <h3>📈 Estado de las Mesas</h3>
+                <div id="mesasGrid" class="mesas-container">
+                    <!-- Las mesas se generarán dinámicamente -->
+                </div>
+            </div>
+
+            <div class="grid grid-3">
+                <div class="panel">
+                    <div class="panel-header">🪑 Mesas Activas</div>
+                    <div class="panel-body">
+                        <h2 style="color: var(--success-color);" id="totalMesasActivas">0</h2>
+                        <p>Mesas con pedidos activos</p>
+                    </div>
+                </div>
+                
+                <div class="panel">
+                    <div class="panel-header">📋 Pedidos en Cocina</div>
+                    <div class="panel-body">
+                        <h2 style="color: var(--warning-color);" id="totalPedidosCocina">0</h2>
+                        <p>Pedidos pendientes</p>
+                    </div>
+                </div>
+                
+                <div class="panel">
+                    <div class="panel-header">💰 Ventas del Día</div>
+                    <div class="panel-body">
+                        <h2 style="color: var(--primary-color);" id="totalVentas">$0.00</h2>
+                        <p>Total facturado</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ COMANDAS ============ -->
+        <div id="comandasView" class="view">
+            <div class="view-header">
+                <h2>📋 Comandas</h2>
+                <p>Gestión de pedidos por mesa</p>
+            </div>
+
+            <div class="grid grid-3">
+                <div class="panel">
+                    <div class="panel-header">➕ Nueva Comanda</div>
+                    <div class="panel-body">
+                        <div class="form-group">
+                            <label class="form-label">🪑 Mesa:</label>
+                            <select id="mesaSelect" class="form-control">
+                                <option value="">Seleccionar Mesa</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">🍽️ Producto:</label>
+                            <select id="productoSelect" class="form-control">
+                                <option value="">Seleccionar Producto del Menú del Día</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">🔢 Cantidad:</label>
+                            <input type="number" id="cantidadInput" class="form-control" value="1" min="1">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">📝 Acotaciones (Opcional):</label>
+                            <textarea id="acotacionesInput" class="form-control" rows="2" placeholder="Ej: poco arroz, sin menestra, extra salsa..."></textarea>
+                        </div>
+                        
+                        <button onclick="agregarProducto()" class="btn">➕ Agregar Producto</button>
+                    </div>
+                </div>
+                
+                <div class="panel">
+                    <div class="panel-header">🛒 Carrito de Comandas</div>
+                    <div class="panel-body">
+                        <div id="resumenPedido">
+                            <p style="color: var(--neutral-600);">No hay productos en el carrito</p>
+                        </div>
+                        <button onclick="enviarCocina()" class="btn" style="margin-top: 1rem;" id="btnEnviarCocina">🍳 Enviar a Cocina</button>
+                    </div>
+                </div>
+                
+                <div class="panel">
+                    <div class="panel-header">🪑 Vista de Mesas</div>
+                    <div class="panel-body">
+                        <div id="mesasGridComandas" class="mesas-container">
+                            <!-- Las mesas se generarán dinámicamente -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ COCINA ============ -->
+        <div id="cocinaView" class="view">
+            <div class="view-header">
+                <h2>👩‍🍳 Vista de Cocina</h2>
+                <p>Gestión de pedidos en preparación</p>
+            </div>
+
+            <div class="grid grid-2">
+                <div class="panel-section">
+                    <h3>🍳 Pedidos en Preparación</h3>
+                    <div id="pedidosCocina">
+                        <div style="color: var(--text-muted); font-style: italic; text-align: center; padding: 2rem;">
+                            No hay pedidos en cocina
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="panel-section">
+                    <h3>🪑 Vista de Mesas</h3>
+                    <div id="mesasGridCocina" class="mesas-container">
+                        <!-- Las mesas se generarán dinámicamente -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ CUENTAS ============ -->
+        <div id="cuentasView" class="view">
+            <div class="view-header">
+                <h2>💰 Cuentas por Cobrar</h2>
+                <p>Gestión de facturación y pagos</p>
+            </div>
+
+            <div class="panel-section">
+                <h3>📋 Cuentas Pendientes</h3>
+                <div id="cuentasPendientes">
+                    <div style="color: var(--text-muted); font-style: italic; text-align: center; padding: 2rem;">
+                        No hay cuentas pendientes
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ MENÚ ============ -->
+        <div id="menuView" class="view">
+            <div class="view-header">
+                <h2>🍽️ Menú Semanal</h2>
+                <p>Configuración del menú por día y categoría</p>
+            </div>
+
+            <!-- Selector de Día -->
+            <div class="panel-section">
+                <h3>📅 Seleccionar Día</h3>
+                <div class="tabs">
+                    <button class="tab active" onclick="seleccionarDia('lunes')">Lunes</button>
+                    <button class="tab" onclick="seleccionarDia('martes')">Martes</button>
+                    <button class="tab" onclick="seleccionarDia('miercoles')">Miércoles</button>
+                    <button class="tab" onclick="seleccionarDia('jueves')">Jueves</button>
+                    <button class="tab" onclick="seleccionarDia('viernes')">Viernes</button>
+                    <button class="tab" onclick="seleccionarDia('sabado')">Sábado</button>
+                    <button class="tab" onclick="seleccionarDia('domingo')">Domingo</button>
+                </div>
+            </div>
+
+            <!-- Configuración de Categorías -->
+            <div id="configuracionCategorias" class="panel-section">
+                <h3 id="tituloDia">Configuración del Menú - Lunes</h3>
+                
+                <div class="grid grid-3">
+                    <!-- Desayuno -->
+                    <div class="panel">
+                        <div class="panel-header">🌅 Desayuno</div>
+                        <div class="panel-body">
+                            <div class="form-group">
+                                <label class="form-label">Nombre del Plato:</label>
+                                <input type="text" id="nombreDesayuno" class="form-control" placeholder="Ej: Pancakes">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Precio:</label>
+                                <input type="number" id="precioDesayuno" class="form-control" step="0.01" placeholder="0.00">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Subcategoría:</label>
+                                <input type="text" id="subcategoriaDesayuno" class="form-control" placeholder="Ej: Económico, Ejecutivo">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Stock:</label>
+                                <input type="number" id="stockDesayuno" class="form-control" placeholder="Cantidad disponible">
+                            </div>
+                            <button onclick="agregarItemMenu('desayuno')" class="btn">➕ Agregar</button>
+                        </div>
+                    </div>
+
+                    <!-- Almuerzo -->
+                    <div class="panel">
+                        <div class="panel-header">🌞 Almuerzo</div>
+                        <div class="panel-body">
+                            <div class="form-group">
+                                <label class="form-label">Nombre del Plato:</label>
+                                <input type="text" id="nombreAlmuerzo" class="form-control" placeholder="Ej: Pollo a la plancha">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Precio:</label>
+                                <input type="number" id="precioAlmuerzo" class="form-control" step="0.01" placeholder="0.00">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Subcategoría:</label>
+                                <input type="text" id="subcategoriaAlmuerzo" class="form-control" placeholder="Ej: Económico, Ejecutivo">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Stock:</label>
+                                <input type="number" id="stockAlmuerzo" class="form-control" placeholder="Cantidad disponible">
+                            </div>
+                            <button onclick="agregarItemMenu('almuerzo')" class="btn">➕ Agregar</button>
+                        </div>
+                    </div>
+
+                    <!-- Cena -->
+                    <div class="panel">
+                        <div class="panel-header">🌙 Cena</div>
+                        <div class="panel-body">
+                            <div class="form-group">
+                                <label class="form-label">Nombre del Plato:</label>
+                                <input type="text" id="nombreCena" class="form-control" placeholder="Ej: Pescado a la plancha">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Precio:</label>
+                                <input type="number" id="precioCena" class="form-control" step="0.01" placeholder="0.00">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Subcategoría:</label>
+                                <input type="text" id="subcategoriaCena" class="form-control" placeholder="Ej: Económico, Ejecutivo">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Stock:</label>
+                                <input type="number" id="stockCena" class="form-control" placeholder="Cantidad disponible">
+                            </div>
+                            <button onclick="agregarItemMenu('cena')" class="btn">➕ Agregar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vista de Items del Día -->
+            <div id="vistaItemsDia" class="panel-section">
+                <h3 id="tituloItems">Items del Menú - Lunes</h3>
+                <div id="itemsMenuDia">
+                    <!-- Los items se mostrarán aquí -->
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ INFORMES Y ESTADÍSTICAS ============ -->
+        <div id="informesView" class="view">
+            <div class="view-header">
+                <h2>📈 Informes y Estadísticas</h2>
+                <p>Análisis detallado del rendimiento del restaurante</p>
+            </div>
+
+            <!-- Resumen General -->
+            <div class="grid grid-4">
+                <div class="panel">
+                    <div class="panel-header">💰 Ventas del Día</div>
+                    <div class="panel-body">
+                        <h3 style="color: var(--success-color); margin: 0;" id="ventasTotal">$0.00</h3>
+                        <p style="margin: 5px 0 0 0; font-size: 0.9rem; color: var(--neutral-600);">Total facturado</p>
+                    </div>
+                </div>
+                
+                <div class="panel">
+                    <div class="panel-header">🪑 Mesas Activas</div>
+                    <div class="panel-body">
+                        <h3 style="color: var(--primary-color); margin: 0;" id="mesasActivasTotal">0</h3>
+                        <p style="margin: 5px 0 0 0; font-size: 0.9rem; color: var(--neutral-600);">Con pedidos activos</p>
+                    </div>
+                </div>
+                
+                <div class="panel">
+                    <div class="panel-header">📋 Pedidos Totales</div>
+                    <div class="panel-body">
+                        <h3 style="color: var(--warning-color); margin: 0;" id="pedidosTotales">0</h3>
+                        <p style="margin: 5px 0 0 0; font-size: 0.9rem; color: var(--neutral-600);">Pedidos procesados</p>
+                    </div>
+                </div>
+                
+                <div class="panel">
+                    <div class="panel-header">👥 Transacciones</div>
+                    <div class="panel-body">
+                        <h3 style="color: var(--info-color); margin: 0;" id="transaccionesTotal">0</h3>
+                        <p style="margin: 5px 0 0 0; font-size: 0.9rem; color: var(--neutral-600);">Operaciones realizadas</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gráficos de Rendimiento -->
+            <div class="grid grid-2" style="margin-top: 2rem;">
+                <div class="panel">
+                    <div class="panel-header">📊 Rendimiento por Mesa</div>
+                    <div class="panel-body">
+                        <div id="mesasChartData">
+                            <!-- Datos se generarán dinámicamente -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="panel">
+                    <div class="panel-header">💰 Ventas por Categoría</div>
+                    <div class="panel-body">
+                        <div id="categoriasChartData">
+                            <!-- Datos se generarán dinámicamente -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Estadísticas Detalladas -->
+            <div class="panel-section" style="margin-top: 2rem;">
+                <h3>📈 Estadísticas Detalladas</h3>
+                <div class="grid grid-3">
+                    <div class="stat-card">
+                        <h4>🏆 Mesa Más Activa</h4>
+                        <p id="mesaTop" style="font-size: 1.2rem; font-weight: bold; color: var(--primary-color);">-</p>
+                        <small style="color: var(--neutral-600);">Mayor número de pedidos</small>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <h4>🍽️ Producto Más Vendido</h4>
+                        <p id="productoTop" style="font-size: 1.2rem; font-weight: bold; color: var(--success-color);">-</p>
+                        <small style="color: var(--neutral-600);">Mayor demanda</small>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <h4>⏰ Tiempo Promedio</h4>
+                        <p id="tiempoPromedio" style="font-size: 1.2rem; font-weight: bold; color: var(--warning-color);">-</p>
+                        <small style="color: var(--neutral-600);">Procesamiento de pedidos</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabla de Rendimiento -->
+            <div class="panel-section">
+                <h3>📋 Rendimiento por Hora</h3>
+                <div style="overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
+                        <thead>
+                            <tr style="background: var(--bg-tertiary);">
+                                <th style="padding: 0.75rem; text-align: left; border-bottom: 2px solid var(--border-color);">Hora</th>
+                                <th style="padding: 0.75rem; text-align: center; border-bottom: 2px solid var(--border-color);">Pedidos</th>
+                                <th style="padding: 0.75rem; text-align: center; border-bottom: 2px solid var(--border-color);">Ventas</th>
+                                <th style="padding: 0.75rem; text-align: center; border-bottom: 2px solid var(--border-color);">Mesas Activas</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaRendimiento">
+                            <!-- Datos se generarán dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ CONFIGURACIÓN ============ -->
+        <div id="configuracionView" class="view">
+            <div class="view-header">
+                <h2>⚙️ Configuración</h2>
+                <p>Personaliza tu experiencia</p>
+            </div>
+            
+            <!-- Selector de Temas -->
+            <div class="panel-section">
+                <h3>🎨 Temas del Sistema</h3>
+                <p>Selecciona el tema que más te guste:</p>
+                
+                <div class="tema-selector" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 15px; margin: 20px 0;">
+                    <div class="tema-card" onclick="cambiarTema('verde')" style="background: linear-gradient(135deg, #10b981, #059669); color: white; padding: 20px; text-align: center; border-radius: 8px; cursor: pointer; border: 2px solid transparent;">
+                        <div style="font-size: 2em; margin-bottom: 8px;">🟢</div>
+                        <div style="font-weight: 600;">Verde</div>
+                    </div>
+                    
+                    <div class="tema-card" onclick="cambiarTema('azul')" style="background: linear-gradient(135deg, #3b82f6, #2563eb); color: white; padding: 20px; text-align: center; border-radius: 8px; cursor: pointer; border: 2px solid transparent;">
+                        <div style="font-size: 2em; margin-bottom: 8px;">🔵</div>
+                        <div style="font-weight: 600;">Azul</div>
+                    </div>
+                    
+                    <div class="tema-card" onclick="cambiarTema('purpura')" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed); color: white; padding: 20px; text-align: center; border-radius: 8px; cursor: pointer; border: 2px solid transparent;">
+                        <div style="font-size: 2em; margin-bottom: 8px;">🟣</div>
+                        <div style="font-weight: 600;">Púrpura</div>
+                    </div>
+                    
+                    <div class="tema-card" onclick="cambiarTema('naranja')" style="background: linear-gradient(135deg, #f97316, #ea580c); color: white; padding: 20px; text-align: center; border-radius: 8px; cursor: pointer; border: 2px solid transparent;">
+                        <div style="font-size: 2em; margin-bottom: 8px;">🟠</div>
+                        <div style="font-weight: 600;">Naranja</div>
+                    </div>
+                    
+                    <div class="tema-card" onclick="cambiarTema('rosa')" style="background: linear-gradient(135deg, #ec4899, #db2777); color: white; padding: 20px; text-align: center; border-radius: 8px; cursor: pointer; border: 2px solid transparent;">
+                        <div style="font-size: 2em; margin-bottom: 8px;">🩷</div>
+                        <div style="font-weight: 600;">Rosa</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Panel de Permisos (Solo para Administradores) -->
+            <div class="panel-section" id="panelPermisosSection" style="display: none;">
+                <h3>🔐 Gestión de Permisos</h3>
+                <p>Administra los permisos de acceso para cada usuario del sistema:</p>
+                
+                <div id="panelPermisos" style="margin-top: 20px;">
+                    <!-- El contenido se carga dinámicamente con JavaScript -->
+                </div>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <button onclick="cargarPanelPermisos()" class="btn" style="margin-right: 10px;">
+                        🔄 Actualizar Permisos
+                    </button>
+                    <button onclick="mostrarVista('comandas')" class="btn">← Volver a Comandas</button>
+                </div>
+            </div>
+            
+            <!-- Configuración de Sonidos -->
+            <div class="panel-section">
+                <h3>🔊 Configuración de Sonidos</h3>
+                <p>Activa o desactiva los sonidos del sistema:</p>
+                
+                <div style="margin: 20px 0;">
+                    <div style="display: grid; gap: 10px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px; background: var(--neutral-50); border-radius: 6px;">
+                            <span>🛒 Agregar Producto</span>
+                            <input type="checkbox" checked onchange="cambiarConfiguracionSonido('agregarProducto', this.checked)">
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px; background: var(--neutral-50); border-radius: 6px;">
+                            <span>📋 Enviar a Cocina</span>
+                            <input type="checkbox" checked onchange="cambiarConfiguracionSonido('enviarCocina', this.checked)">
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px; background: var(--neutral-50); border-radius: 6px;">
+                            <span>🍽️ Pedido Listo</span>
+                            <input type="checkbox" checked onchange="cambiarConfiguracionSonido('pedidoListo', this.checked)">
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px; background: var(--neutral-50); border-radius: 6px;">
+                            <span>🧾 Mesa a Cuentas</span>
+                            <input type="checkbox" checked onchange="cambiarConfiguracionSonido('mesaCuenta', this.checked)">
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px; background: var(--neutral-50); border-radius: 6px;">
+                            <span>💰 Cobro Exitoso</span>
+                            <input type="checkbox" checked onchange="cambiarConfiguracionSonido('cobroExitoso', this.checked)">
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 15px;">
+                    <button onclick="probarSonidos()" class="btn">🔊 Probar Sonidos</button>
+                </div>
+            </div>
+            
+            <!-- Gestión de Historial y Datos -->
+            <div class="panel-section">
+                <h3>📊 Gestión de Historial y Datos</h3>
+                <p>Administra los datos del sistema:</p>
+                
+                <div style="margin: 20px 0;">
+                    <div style="display: grid; gap: 15px;">
+                        <div style="background: var(--neutral-50); padding: 15px; border-radius: 8px; border-left: 4px solid var(--warning-color);">
+                            <h4 style="margin: 0 0 10px 0; color: var(--warning-color);">🗑️ Eliminar Historial</h4>
+                            <p style="margin: 0 0 15px 0; color: var(--neutral-600);">Elimina los datos de ventas y estadísticas del sistema.</p>
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                                <button onclick="eliminarHistorialDia()" class="btn btn-warning">📅 Historial del Día</button>
+                                <button onclick="eliminarHistorialSemanal()" class="btn btn-warning">📆 Historial Semanal</button>
+                            </div>
+                        </div>
+                        
+                        <div style="background: var(--neutral-50); padding: 15px; border-radius: 8px; border-left: 4px solid var(--danger-color);">
+                            <h4 style="margin: 0 0 10px 0; color: var(--danger-color);">🔄 Restablecimiento de Fábrica</h4>
+                            <p style="margin: 0 0 15px 0; color: var(--neutral-600);">⚠️ <strong>ADVERTENCIA:</strong> Esta acción eliminará TODOS los datos del sistema y lo restablecerá a la configuración inicial.</p>
+                            <button onclick="restablecerTodosLosDatos()" class="btn btn-danger">🔄 Restablecer Sistema Completo</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Estado de Firebase -->
+            <div class="panel-section">
+                <h3>🔥 Estado de Firebase</h3>
+                <p>Monitoreo del estado de sincronización:</p>
+                
+                <div id="firebaseStatus" style="background: var(--neutral-50); padding: 15px; border-radius: 8px; margin-top: 15px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <p><strong>Estado de Firebase:</strong> <span id="firebaseEstado" style="color: var(--success-color); font-weight: bold;">Conectado</span></p>
+                            <p style="margin: 5px 0 0 0; font-size: 0.9rem; color: var(--neutral-600);">Sincronización activa entre dispositivos</p>
+                        </div>
+                        <div style="font-size: 2em;">✅</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Información del Usuario Actual -->
+            <div class="panel-section">
+                <h3>👤 Información del Usuario</h3>
+                <div id="infoUsuarioActual" style="background: var(--neutral-50); padding: 15px; border-radius: 8px; margin-top: 15px;">
+                    <p><strong>Usuario:</strong> <span id="usuarioNombre">Cargando...</span></p>
+                    <p><strong>Rol:</strong> <span id="usuarioRol">Cargando...</span></p>
+                    <p><strong>Permisos activos:</strong> <span id="permisosActivos">Cargando...</span></p>
+                </div>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <button onclick="logout()" class="btn btn-danger">🚪 Cerrar Sesión</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Debug Panel -->
+    <div class="debug-panel">
+        <div class="debug-header" onclick="toggleDebug()">
+            🐛 Debug Panel
+        </div>
+        <div class="debug-content" id="debugContent">
+            <div id="debugLogs"></div>
+        </div>
+    </div>
+
+    <script>
+        // ============ VARIABLES GLOBALES ============
+        let currentUser = null;
+        let carritoComandas = [];
+        let pedidosCocina = [];
+        let cuentasPendientes = [];
+        let mesas = Array.from({length: 12}, (_, i) => ({ numero: i + 1, estado: 'libre' }));
+        let ventasHoy = 0;
+        let transaccionesHoy = 0;
+        let sistemaReseteado = false;
+        
+        // ============ SISTEMA DE SONIDOS SIMPLE ============
+        let audioContext = null;
+        let sonidoActivo = true;
+        let configuracionesSonido = {
+            agregarProducto: true,
+            enviarCocina: true,
+            pedidoListo: true,
+            mesaCuenta: true,
+            cobroExitoso: true
+        };
+        
+        function inicializarAudio() {
+            try {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                console.log('🔊 Audio inicializado');
+            } catch (error) {
+                console.log('⚠️ Audio no disponible:', error);
+                sonidoActivo = false;
+            }
+        }
+        
+        function reproducirSonido(frecuencia, duracion = 200) {
+            if (!sonidoActivo || !audioContext) return;
+            
+            try {
+                const osc = audioContext.createOscillator();
+                const gain = audioContext.createGain();
+                
+                osc.connect(gain);
+                gain.connect(audioContext.destination);
+                
+                osc.frequency.value = frecuencia;
+                gain.gain.value = 0.1;
+                gain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + duracion / 1000);
+                
+                osc.start();
+                osc.stop(audioContext.currentTime + duracion / 1000);
+            } catch (error) {
+                console.log('⚠️ Error sonido:', error);
+            }
+        }
+        
+        // Sonidos específicos
+        function sonidoAgregarProducto() {
+            if (configuracionesSonido.agregarProducto) {
+                reproducirSonido(800, 150);
+            }
+        }
+        
+        function sonidoEnviarCocina() {
+            if (configuracionesSonido.enviarCocina) {
+                reproducirSonido(600, 200);
+            }
+        }
+        
+        function sonidoPedidoListo() {
+            if (configuracionesSonido.pedidoListo) {
+                reproducirSonido(700, 150);
+            }
+        }
+        
+        function sonidoMesaCuenta() {
+            if (configuracionesSonido.mesaCuenta) {
+                reproducirSonido(500, 100);
+                setTimeout(() => reproducirSonido(700, 100), 80);
+            }
+        }
+        
+        function sonidoCobroExitoso() {
+            if (configuracionesSonido.cobroExitoso) {
+                reproducirSonido(1000, 300);
+            }
+        }
+        
+        // ============ GESTIÓN DE CONFIGURACIÓN ============
+        function cambiarConfiguracionSonido(tipo, habilitado) {
+            configuracionesSonido[tipo] = habilitado;
+            
+            // Guardar en localStorage
+            try {
+                localStorage.setItem('fenix_sonidos_config', JSON.stringify(configuracionesSonido));
+                console.log(`🔊 Sonido ${tipo} ${habilitado ? 'activado' : 'desactivado'}`);
+            } catch (error) {
+                console.log('⚠️ Error guardando configuración:', error);
+            }
+        }
+        
+        function cargarConfiguracionSonidos() {
+            try {
+                const configGuardada = localStorage.getItem('fenix_sonidos_config');
+                if (configGuardada) {
+                    configuracionesSonido = { ...configuracionesSonido, ...JSON.parse(configGuardada) };
+                }
+                console.log('🔊 Configuración de sonidos cargada');
+            } catch (error) {
+                console.log('⚠️ Error cargando configuración:', error);
+            }
+        }
+        
+        function probarSonidos() {
+            // Probar todos los sonidos habilitados
+            setTimeout(() => sonidoAgregarProducto(), 0);
+            setTimeout(() => sonidoEnviarCocina(), 300);
+            setTimeout(() => sonidoPedidoListo(), 600);
+            setTimeout(() => sonidoMesaCuenta(), 900);
+            setTimeout(() => sonidoCobroExitoso(), 1200);
+        }
+        
+        function actualizarCheckboxesSonidos() {
+            // Actualizar estado de los checkboxes
+            document.querySelector('input[onchange*="agregarProducto"]').checked = configuracionesSonido.agregarProducto;
+            document.querySelector('input[onchange*="enviarCocina"]').checked = configuracionesSonido.enviarCocina;
+            document.querySelector('input[onchange*="pedidoListo"]').checked = configuracionesSonido.pedidoListo;
+            document.querySelector('input[onchange*="mesaCuenta"]').checked = configuracionesSonido.mesaCuenta;
+            document.querySelector('input[onchange*="cobroExitoso"]').checked = configuracionesSonido.cobroExitoso;
+        }
+
+        // ============ SISTEMA DE USUARIOS Y PERMISOS ============
+        // Estructura de usuarios con permisos granulares
+        let usuariosDelSistema = [
+            {
+                username: 'admin',
+                password: 'admin123',
+                role: 'admin',
+                nombre: 'Administrador Principal',
+                permisos: {
+                    verDashboard: true,
+                    verComandas: true,
+                    verCocina: true,
+                    verCuentas: true,
+                    verMenu: true,
+                    verInformes: true,
+                    crearPedidos: true,
+                    gestionarCocina: true,
+                    gestionarCuentas: true,
+                    cambiarTemas: true,
+                    gestionarPermisos: true,
+                    eliminarDatos: true
+                }
+            },
+            {
+                username: 'mesero',
+                password: 'mesero123',
+                role: 'mesero',
+                nombre: 'Mesero Principal',
+                permisos: {
+                    verDashboard: true,
+                    verComandas: true,
+                    verCocina: false,
+                    verCuentas: true,
+                    verMenu: true,
+                    verInformes: true,
+                    crearPedidos: true,
+                    gestionarCocina: false,
+                    gestionarCuentas: true,
+                    cambiarTemas: true,
+                    gestionarPermisos: false,
+                    eliminarDatos: false
+                }
+            },
+            {
+                username: 'cocinera',
+                password: 'cocinera123',
+                role: 'cocinera',
+                nombre: 'Chef Principal',
+                permisos: {
+                    verDashboard: true,
+                    verComandas: false,
+                    verCocina: true,
+                    verCuentas: false,
+                    verMenu: true,
+                    verInformes: true,
+                    crearPedidos: false,
+                    gestionarCocina: true,
+                    gestionarCuentas: false,
+                    cambiarTemas: false,
+                    gestionarPermisos: false,
+                    eliminarDatos: false
+                }
+            }
+        ];
+
+        // Menú semanal
+        let menuSemanal = {
+            lunes: { desayuno: [], almuerzo: [], cena: [] },
+            martes: { desayuno: [], almuerzo: [], cena: [] },
+            miercoles: { desayuno: [], almuerzo: [], cena: [] },
+            jueves: { desayuno: [], almuerzo: [], cena: [] },
+            viernes: { desayuno: [], almuerzo: [], cena: [] },
+            sabado: { desayuno: [], almuerzo: [], cena: [] },
+            domingo: { desayuno: [], almuerzo: [], cena: [] }
+        };
+
+        let diaSeleccionado = 'lunes';
+
+        // ============ SISTEMA DE DEBUG ============
+        function addDebugLog(message) {
+            const debugDiv = document.getElementById('debugLogs');
+            if (debugDiv) {
+                const time = new Date().toLocaleTimeString();
+                const logItem = document.createElement('div');
+                logItem.className = 'debug-item';
+                logItem.textContent = `[${time}] ${message}`;
+                debugDiv.insertBefore(logItem, debugDiv.firstChild);
+                
+                // Limitar a 20 logs
+                while (debugDiv.children.length > 20) {
+                    debugDiv.removeChild(debugDiv.lastChild);
+                }
+            }
+            console.log(message);
+        }
+
+        function toggleDebug() {
+            const content = document.getElementById('debugContent');
+            content.classList.toggle('active');
+        }
+
+        // ============ FUNCIONES DE PERMISOS ============
+        // Función para obtener usuario por credenciales
+        function obtenerUsuario(username, password) {
+            return usuariosDelSistema.find(usuario => 
+                usuario.username === username && usuario.password === password
+            );
+        }
+
+        // Función para verificar permisos
+        function tienePermiso(permiso) {
+            if (!currentUser) return false;
+            const usuario = usuariosDelSistema.find(u => u.username === currentUser.username);
+            return usuario && usuario.permisos[permiso] === true;
+        }
+
+        // Función para verificar permisos específicos de rol (legacy)
+        function verificarPermisos(rolPermitido) {
+            if (!currentUser) return false;
+            if (rolPermitido === 'admin') return currentUser.role === 'admin';
+            if (rolPermitido === 'mesero') return currentUser.role === 'mesero' || currentUser.role === 'admin';
+            if (rolPermitido === 'cocinera') return currentUser.role === 'cocinera' || currentUser.role === 'admin';
+            return false;
+        }
+
+        // Función para cambiar permisos de un usuario
+        function cambiarPermiso(username, permiso, valor) {
+            if (!tienePermiso('gestionarPermisos')) {
+                alert('❌ No tienes permisos para gestionar permisos');
+                return;
+            }
+            
+            const usuario = usuariosDelSistema.find(u => u.username === username);
+            if (usuario) {
+                usuario.permisos[permiso] = valor;
+                addDebugLog(`✅ Permiso "${permiso}" ${valor ? 'activado' : 'desactivado'} para ${username}`);
+                
+                // Si es el usuario actual, actualizar currentUser
+                if (currentUser.username === username) {
+                    currentUser.permisos[permiso] = valor;
+                    configurarAccesoPorPermisos();
+                }
+            }
+        }
+
+        // Actualizar información del usuario en la interfaz
+        function actualizarInfoUsuario() {
+            // Actualizar información en la vista de perfil (solo si existen los elementos)
+            const usuarioNombre = document.getElementById('usuarioNombre');
+            const usuarioRol = document.getElementById('usuarioRol');
+            const permisosActivos = document.getElementById('permisosActivos');
+            const panelPermisosSection = document.getElementById('panelPermisosSection');
+            
+            if (usuarioNombre && currentUser) {
+                usuarioNombre.textContent = currentUser.nombre;
+            }
+            
+            if (usuarioRol && currentUser) {
+                usuarioRol.textContent = currentUser.role;
+            }
+            
+            if (permisosActivos && currentUser) {
+                const permisos = Object.entries(currentUser.permisos)
+                    .filter(([_, valor]) => valor)
+                    .map(([permiso, _]) => permiso.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase()));
+                permisosActivos.textContent = permisos.length + ' permisos activos';
+            }
+            
+            // Mostrar/ocultar panel de permisos según permisos del usuario
+            if (panelPermisosSection) {
+                if (tienePermiso && tienePermiso('gestionarPermisos')) {
+                    panelPermisosSection.style.display = 'block';
+                    cargarPanelPermisos();
+                } else {
+                    panelPermisosSection.style.display = 'none';
+                }
+            }
+        }
+
+        // ============ SISTEMA DE INFORMES Y ESTADÍSTICAS ============
+        function actualizarVistaInformes() {
+            // Actualizar estadísticas generales
+            actualizarEstadisticasGenerales();
+            
+            // Generar datos para gráficos
+            generarDatosGraficos();
+            
+            // Actualizar tabla de rendimiento
+            generarTablaRendimiento();
+            
+            console.log('📊 Vista de informes actualizada');
+        }
+
+        function actualizarEstadisticasGenerales() {
+            // Calcular estadísticas desde los datos del sistema
+            const totalVentas = ventasHoy;
+            const mesasActivas = mesas.filter(m => m.estado === 'activa').length;
+            const totalPedidos = pedidosCocina.length + carritoComandas.length;
+            const totalTransacciones = transaccionesHoy;
+            
+            // Actualizar elementos en el DOM
+            const ventasTotal = document.getElementById('ventasTotal');
+            const mesasActivasTotal = document.getElementById('mesasActivasTotal');
+            const pedidosTotales = document.getElementById('pedidosTotales');
+            const transaccionesTotal = document.getElementById('transaccionesTotal');
+            
+            if (ventasTotal) ventasTotal.textContent = `$${totalVentas.toFixed(2)}`;
+            if (mesasActivasTotal) mesasActivasTotal.textContent = mesasActivas;
+            if (pedidosTotales) pedidosTotales.textContent = totalPedidos;
+            if (transaccionesTotal) transaccionesTotal.textContent = totalTransacciones;
+        }
+
+        function generarDatosGraficos() {
+            // Simular datos para demostración
+            const datosMesas = [
+                { mesa: 1, pedidos: 8, ventas: 125.50 },
+                { mesa: 2, pedidos: 6, ventas: 89.25 },
+                { mesa: 3, pedidos: 12, ventas: 156.75 },
+                { mesa: 4, pedidos: 4, ventas: 67.80 },
+                { mesa: 5, pedidos: 9, ventas: 134.20 }
+            ];
+
+            const datosCategorias = [
+                { categoria: 'Desayuno', ventas: 245.30, pedidos: 15 },
+                { categoria: 'Almuerzo', ventas: 456.80, pedidos: 28 },
+                { categoria: 'Cena', ventas: 389.45, pedidos: 22 }
+            ];
+
+            // Actualizar información textual
+            const mesaTop = document.getElementById('mesaTop');
+            const productoTop = document.getElementById('productoTop');
+            const tiempoPromedio = document.getElementById('tiempoPromedio');
+
+            if (mesaTop) {
+                const mesaTopData = datosMesas.reduce((max, mesa) => 
+                    mesa.pedidos > max.pedidos ? mesa : max
+                );
+                mesaTop.textContent = `Mesa ${mesaTopData.mesa}`;
+            }
+
+            if (productoTop) {
+                productoTop.textContent = 'Papa Rellena';
+            }
+
+            if (tiempoPromedio) {
+                tiempoPromedio.textContent = '12 min';
+            }
+
+            // Generar gráficos simples con CSS
+            generarGraficoMesas(datosMesas);
+            generarGraficoCategorias(datosCategorias);
+        }
+
+        function generarGraficoMesas(datos) {
+            const container = document.getElementById('mesasChartData');
+            if (!container) return;
+
+            let html = '<div style="margin-top: 1rem;">';
+            datos.forEach(item => {
+                const porcentaje = (item.pedidos / 12) * 100;
+                html += `
+                    <div style="margin-bottom: 0.5rem;">
+                        <div style="display: flex; justify-content: space-between; font-size: 0.9rem;">
+                            <span>Mesa ${item.mesa}</span>
+                            <span>${item.pedidos} pedidos - $${item.ventas.toFixed(2)}</span>
+                        </div>
+                        <div style="background: var(--neutral-200); height: 8px; border-radius: 4px; overflow: hidden;">
+                            <div style="background: var(--primary-color); height: 100%; width: ${porcentaje}%; transition: width 0.3s ease;"></div>
+                        </div>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        function generarGraficoCategorias(datos) {
+            const container = document.getElementById('categoriasChartData');
+            if (!container) return;
+
+            let html = '<div style="margin-top: 1rem;">';
+            datos.forEach(item => {
+                const maxVentas = Math.max(...datos.map(d => d.ventas));
+                const porcentaje = (item.ventas / maxVentas) * 100;
+                html += `
+                    <div style="margin-bottom: 0.5rem;">
+                        <div style="display: flex; justify-content: space-between; font-size: 0.9rem;">
+                            <span>${item.categoria}</span>
+                            <span>${item.pedidos} pedidos - $${item.ventas.toFixed(2)}</span>
+                        </div>
+                        <div style="background: var(--neutral-200); height: 8px; border-radius: 4px; overflow: hidden;">
+                            <div style="background: var(--success-color); height: 100%; width: ${porcentaje}%; transition: width 0.3s ease;"></div>
+                        </div>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        function generarTablaRendimiento() {
+            const tbody = document.getElementById('tablaRendimiento');
+            if (!tbody) return;
+
+            // Simular datos por horas
+            const horas = ['09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00'];
+            let html = '';
+
+            horas.forEach(hora => {
+                const pedidos = Math.floor(Math.random() * 8) + 1;
+                const ventas = (pedidos * 15.50) + Math.random() * 50;
+                const mesas = Math.floor(pedidos * 0.7);
+                
+                html += `
+                    <tr style="border-bottom: 1px solid var(--border-color);">
+                        <td style="padding: 0.75rem;">${hora}</td>
+                        <td style="padding: 0.75rem; text-align: center;">${pedidos}</td>
+                        <td style="padding: 0.75rem; text-align: center;">$${ventas.toFixed(2)}</td>
+                        <td style="padding: 0.75rem; text-align: center;">${mesas}</td>
+                    </tr>
+                `;
+            });
+
+            tbody.innerHTML = html;
+        }
+
+        // Cargar panel de permisos (solo para administradores)
+        function cargarPanelPermisos() {
+            if (!tienePermiso('gestionarPermisos')) {
+                console.log('❌ Acceso denegado al panel de permisos');
+                return;
+            }
+            
+            const panelPermisos = document.getElementById('panelPermisos');
+            if (!panelPermisos) return;
+            
+            panelPermisos.innerHTML = '';
+            
+            usuariosDelSistema.forEach(usuario => {
+                const usuarioDiv = document.createElement('div');
+                usuarioDiv.className = 'permiso-usuario-card';
+                usuarioDiv.style.cssText = `
+                    background: white;
+                    border: 1px solid var(--neutral-200);
+                    border-radius: 8px;
+                    padding: 20px;
+                    margin-bottom: 15px;
+                    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+                `;
+                
+                usuarioDiv.innerHTML = `
+                    <h4 style="margin: 0 0 15px 0; color: var(--primary-color);">
+                        👤 ${usuario.nombre} (${usuario.username})
+                    </h4>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px;">
+                        ${Object.entries(usuario.permisos).map(([permiso, valor]) => `
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <label style="font-size: 0.9em; color: var(--neutral-700);">
+                                    ${permiso.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase())}
+                                </label>
+                                <input type="checkbox" ${valor ? 'checked' : ''} 
+                                    onchange="cambiarPermiso('${usuario.username}', '${permiso}', this.checked)"
+                                    style="transform: scale(1.2);">
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                
+                panelPermisos.appendChild(usuarioDiv);
+            });
+        }
+
+        // ============ SISTEMA DE AUTENTICACIÓN ============
+        function login() {
+            const usuario = document.getElementById('loginUser').value;
+            const contraseña = document.getElementById('loginPass').value;
+
+            // Verificar credenciales en el sistema de usuarios
+            const usuarioValido = obtenerUsuario(usuario, contraseña);
+
+            if (usuarioValido) {
+                // Actualizar currentUser con información completa
+                currentUser = {
+                    username: usuarioValido.username,
+                    role: usuarioValido.role,
+                    nombre: usuarioValido.nombre,
+                    permisos: { ...usuarioValido.permisos }
+                };
+                
+                // Ocultar login y mostrar aplicación
+                document.getElementById('loginContainer').style.display = 'none';
+                document.getElementById('navContainer').style.display = 'block';
+                document.getElementById('mainContainer').style.display = 'block';
+                document.getElementById('loader').style.display = 'none';
+                
+                // Configurar acceso según permisos
+                configurarAccesoPorPermisos();
+                
+                // Inicializar sistema
+                inicializarSistema();
+                
+                // Log de éxito (sin addDebugLog para evitar errores)
+                console.log(`✅ Usuario ${usuarioValido.nombre} (${usuarioValido.role}) autenticado exitosamente`);
+                
+                alert(`¡Bienvenido ${usuarioValido.nombre}!`);
+            } else {
+                alert('❌ Usuario o contraseña incorrectos');
+                console.log(`❌ Fallo de autenticación para usuario: ${usuario}`);
+            }
+        }
+
+        // Configurar acceso a funcionalidades según permisos
+        function configurarAccesoPorPermisos() {
+            // Ocultar/mostrar elementos según permisos
+            const elementos = {
+                'li[data-view="dashboard"]': tienePermiso('verDashboard'),
+                'li[data-view="comandas"]': tienePermiso('verComandas'),
+                'li[data-view="cocina"]': tienePermiso('verCocina'),
+                'li[data-view="cuentas"]': tienePermiso('verCuentas'),
+                'li[data-view="menu"]': tienePermiso('verMenu'),
+                'li[data-view="informes"]': tienePermiso('verInformes')
+            };
+            
+            Object.entries(elementos).forEach(([selector, tieneAcceso]) => {
+                const elemento = document.querySelector(selector);
+                if (elemento) {
+                    elemento.style.display = tieneAcceso ? 'block' : 'none';
+                }
+            });
+        }
+
+        function logout() {
+            currentUser = null;
+            carritoComandas = [];
+            pedidosCocina = [];
+            cuentasPendientes = [];
+            
+            document.getElementById('loginContainer').style.display = 'flex';
+            document.getElementById('navContainer').style.display = 'none';
+            document.getElementById('mainContainer').style.display = 'none';
+            
+            addDebugLog('🔓 Usuario desconectado');
+        }
+
+        // ============ NAVEGACIÓN ============
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const viewName = this.getAttribute('data-view');
+                showView(viewName);
+            });
+        });
+
+        function showView(viewName) {
+            // Ocultar todas las vistas
+            document.querySelectorAll('.view').forEach(view => {
+                view.classList.remove('active');
+            });
+            
+            // Mostrar la vista seleccionada
+            document.getElementById(viewName + 'View').classList.add('active');
+            
+            // Actualizar navegación
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelector(`[data-view="${viewName}"]`).classList.add('active');
+            
+            // Cargar datos específicos de la vista
+            if (viewName === 'comandas') {
+                setTimeout(() => {
+                    cargarProductosDelMenu();
+                    addDebugLog('🍽️ Productos del menú cargados en comandas');
+                }, 100);
+            } else if (viewName === 'cocina') {
+                actualizarVistaCocina();
+            } else if (viewName === 'cuentas') {
+                actualizarVistaCuentas();
+            } else if (viewName === 'dashboard') {
+                actualizarDashboard();
+            } else if (viewName === 'comandas') {
+                actualizarMesasComandas();
+            } else if (viewName === 'cocina') {
+                actualizarMesasCocina();
+            } else if (viewName === 'informes') {
+                actualizarVistaInformes();
+            } else if (viewName === 'configuracion') {
+                actualizarInfoUsuario();
+                actualizarCheckboxesSonidos();
+                actualizarEstadoFirebase();
+            } else if (viewName === 'menu') {
+                actualizarVistaDia(diaSeleccionado);
+            }
+            
+            addDebugLog(`✅ Vista ${viewName} activada`);
+        }
+
+        // ============ INICIALIZACIÓN ============
+        function inicializarSistema() {
+            cargarMenuSemanal();
+            actualizarMesas();
+            actualizarMesasComandas();
+            actualizarMesasCocina();
+            actualizarDashboard();
+            
+            // Configurar acceso según permisos del usuario
+            if (currentUser) {
+                configurarAccesoPorPermisos();
+            }
+            
+            // Inicializar sistema de audio
+            inicializarAudio();
+            cargarConfiguracionSonidos();
+            
+            addDebugLog('🚀 Sistema FENIX inicializado correctamente');
+        }
+
+        function hideLoader() {
+            setTimeout(() => {
+                document.getElementById('loader').style.display = 'none';
+                document.getElementById('loginContainer').style.display = 'flex';
+                addDebugLog('🔄 Loader ocultado, mostrando login');
+            }, 2000);
+        }
+
+        // ============ SISTEMA DE MESAS ============
+        // Función auxiliar para obtener platos de una mesa
+        function obtenerPlatosDeMesa(numeroMesa) {
+            const platos = [];
+            
+            // Buscar en carrito de comandas
+            carritoComandas.forEach(item => {
+                if (item.mesa === numeroMesa) {
+                    platos.push({
+                        nombre: item.nombre,
+                        cantidad: item.cantidad,
+                        acotaciones: item.acotaciones || ''
+                    });
+                }
+            });
+            
+            // Buscar en pedidos de cocina (pedidos individuales)
+            pedidosCocina.forEach(pedido => {
+                if (pedido.mesa === numeroMesa) {
+                    platos.push({
+                        nombre: pedido.nombre,
+                        cantidad: pedido.cantidad,
+                        acotaciones: pedido.acotaciones || ''
+                    });
+                }
+            });
+            
+            // Buscar en cuentas pendientes
+            cuentasPendientes.forEach(cuenta => {
+                if (cuenta.mesa === numeroMesa) {
+                    cuenta.pedidos.forEach(pedido => {
+                        platos.push({
+                            nombre: pedido.nombre,
+                            cantidad: pedido.cantidad,
+                            acotaciones: pedido.acotaciones || ''
+                        });
+                    });
+                }
+            });
+            
+            return platos;
+        }
+
+        function actualizarMesas() {
+            const grid = document.getElementById('mesasGrid');
+            if (!grid) return;
+            
+            grid.innerHTML = '';
+            mesas.forEach(mesa => {
+                const mesaDiv = document.createElement('div');
+                mesaDiv.className = `mesa-card mesa-${mesa.estado}`;
+                
+                const platos = obtenerPlatosDeMesa(mesa.numero);
+                let platosHtml = '';
+                
+                if (platos.length > 0) {
+                    platosHtml = '<div style="margin-top: 8px; padding: 4px; background: rgba(255,255,255,0.1); border-radius: 4px; max-height: 80px; overflow-y: auto;">';
+                    platos.forEach(plato => {
+                        const acotacionesText = plato.acotaciones ? `<br><small style="color: #ffeb3b;">📝 ${plato.acotaciones}</small>` : '';
+                        platosHtml += `<div style="font-size: 0.7rem; margin-bottom: 2px;">🍽️ ${plato.cantidad}x ${plato.nombre}${acotacionesText}</div>`;
+                    });
+                    platosHtml += '</div>';
+                }
+                
+                mesaDiv.innerHTML = `
+                    <div>
+                        <div style="font-size: 1.5rem; margin-bottom: 5px;">${mesa.numero}</div>
+                        <div style="font-size: 0.8rem; text-transform: capitalize;">${mesa.estado}</div>
+                        ${platosHtml}
+                    </div>
+                `;
+                mesaDiv.onclick = () => seleccionarMesa(mesa.numero);
+                grid.appendChild(mesaDiv);
+            });
+            
+            // Actualizar select de mesas en comandas
+            const mesaSelect = document.getElementById('mesaSelect');
+            if (mesaSelect) {
+                mesaSelect.innerHTML = '<option value="">Seleccionar Mesa</option>';
+                mesas.forEach(mesa => {
+                    if (mesa.estado === 'libre' || mesa.estado === 'activa') {
+                        const option = document.createElement('option');
+                        option.value = mesa.numero;
+                        option.textContent = `Mesa ${mesa.numero} (${mesa.estado})`;
+                        mesaSelect.appendChild(option);
+                    }
+                });
+            }
+        }
+
+        function seleccionarMesa(numeroMesa) {
+            const mesa = mesas.find(m => m.numero === numeroMesa);
+            if (mesa) {
+                alert(`🪑 Mesa ${numeroMesa} - Estado: ${mesa.estado}`);
+                addDebugLog(`🪑 Mesa ${numeroMesa} seleccionada - Estado: ${mesa.estado}`);
+            }
+        }
+
+        // ============ SISTEMA DE COMANDAS ============
+        function cargarProductosDelMenu() {
+            const select = document.getElementById('productoSelect');
+            if (!select) return;
+            
+            select.innerHTML = '<option value="">Seleccionar Producto del Menú del Día</option>';
+            
+            const menuDelDia = obtenerMenuDelDia();
+            let productosEncontrados = false;
+            
+            Object.entries(menuDelDia).forEach(([categoria, items]) => {
+                if (items.length > 0) {
+                    productosEncontrados = true;
+                    const separator = document.createElement('option');
+                    separator.disabled = true;
+                    separator.textContent = `--- ${categoria.toUpperCase()} ---`;
+                    separator.style.fontWeight = 'bold';
+                    separator.style.backgroundColor = '#f0f0f0';
+                    select.appendChild(separator);
+                    
+                    items.forEach(item => {
+                        const option = document.createElement('option');
+                        option.value = `${categoria}_${item.id}`;
+                        option.textContent = `${item.nombre} - $${item.precio.toFixed(2)} (Stock: ${item.stock})`;
+                        option.dataset.categoria = categoria;
+                        option.dataset.precio = item.precio;
+                        option.dataset.stock = item.stock;
+                        option.dataset.subcategoria = item.subcategoria || 'general';
+                        option.dataset.itemId = item.id;
+                        select.appendChild(option);
+                    });
+                }
+            });
+            
+            if (!productosEncontrados) {
+                const noProducts = document.createElement('option');
+                noProducts.disabled = true;
+                noProducts.textContent = 'No hay productos en el menú del día - Agrega items en la sección Menú';
+                select.appendChild(noProducts);
+                addDebugLog('⚠️ No se encontraron productos en el menú del día');
+            } else {
+                addDebugLog(`✅ ${Object.keys(menuDelDia).length} categorías cargadas en comandas`);
+            }
+        }
+
+        function agregarProducto() {
+            const mesaSelect = document.getElementById('mesaSelect');
+            const select = document.getElementById('productoSelect');
+            const cantidadInput = document.getElementById('cantidadInput');
+            const acotacionesInput = document.getElementById('acotacionesInput');
+            
+            if (!mesaSelect.value) {
+                alert('⚠️ Por favor selecciona una mesa');
+                return;
+            }
+            
+            if (!select.value) {
+                alert('⚠️ Por favor selecciona un producto del menú del día');
+                return;
+            }
+            
+            // Verificar permisos granulares
+            if (!tienePermiso('crearPedidos')) {
+                alert('⚠️ No tienes permisos para agregar productos');
+                return;
+            }
+            
+            const cantidad = parseInt(cantidadInput.value) || 1;
+            const acotaciones = acotacionesInput ? acotacionesInput.value.trim() : '';
+            if (cantidad < 1) {
+                alert('⚠️ La cantidad debe ser mayor a 0');
+                return;
+            }
+            
+            const selectedOption = select.options[select.selectedIndex];
+            const stockDisponible = parseInt(selectedOption.dataset.stock);
+            
+            if (cantidad > stockDisponible) {
+                alert(`⚠️ Stock insuficiente. Disponible: ${stockDisponible}`);
+                return;
+            }
+            
+            const mesa = parseInt(mesaSelect.value);
+            const categoria = selectedOption.dataset.categoria;
+            const precioUnitario = parseFloat(selectedOption.dataset.precio);
+            const precioTotal = precioUnitario * cantidad;
+            const subcategoria = selectedOption.dataset.subcategoria;
+            const itemId = selectedOption.dataset.itemId;
+            
+            carritoComandas.push({
+                mesa: mesa,
+                nombre: selectedOption.text.split(' - ')[0],
+                cantidad: cantidad,
+                precioUnitario: precioUnitario,
+                precioTotal: precioTotal,
+                categoria: categoria,
+                subcategoria: subcategoria,
+                itemId: itemId,
+                acotaciones: acotaciones,
+                timestamp: new Date()
+            });
+            
+            // Sonido de producto agregado
+            sonidoAgregarProducto();
+            
+            // Actualizar estado de la mesa
+            const mesaObj = mesas.find(m => m.numero === mesa);
+            if (mesaObj) {
+                mesaObj.estado = 'activa';
+            }
+            
+            // Limpiar campos
+            cantidadInput.value = 1;
+            if (acotacionesInput) acotacionesInput.value = '';
+            
+            actualizarResumenPedido();
+            actualizarMesas();
+            actualizarMesasComandas();
+            actualizarDashboard();
+            addDebugLog(`📋 Producto agregado: ${selectedOption.text}${acotaciones ? ' (Acotaciones: ' + acotaciones + ')' : ''}`);
+        }
+
+        function actualizarResumenPedido() {
+            const resumenDiv = document.getElementById('resumenPedido');
+            const btnEnviar = document.getElementById('btnEnviarCocina');
+            
+            if (carritoComandas.length === 0) {
+                resumenDiv.innerHTML = '<p style="color: var(--neutral-600);">No hay productos en el carrito</p>';
+                btnEnviar.style.display = 'none';
+                return;
+            }
+            
+            let html = '<div style="max-height: 300px; overflow-y: auto;">';
+            let total = 0;
+            
+            carritoComandas.forEach((item, index) => {
+                total += item.precioTotal;
+                const acotacionesText = item.acotaciones ? `<br><small style="color: var(--warning-color); font-style: italic;">📝 ${item.acotaciones}</small>` : '';
+                html += `
+                    <div style="padding: 10px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <strong>${item.nombre}</strong>
+                            <br><small style="color: var(--neutral-600);">
+                                🪑 Mesa ${item.mesa} | 🔢 ${item.cantidad}x | 🏷️ ${item.subcategoria}
+                            </small>
+                            ${acotacionesText}
+                        </div>
+                        <div>
+                            <strong>$${item.precioTotal.toFixed(2)}</strong>
+                            <br><button onclick="eliminarProducto(${index})" class="btn btn-danger" style="font-size: 0.7rem; padding: 2px 6px;">❌</button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += `
+                <div style="padding: 15px; background: var(--bg-tertiary); text-align: center; font-weight: bold; font-size: 1.1rem;">
+                    💰 Total: $${total.toFixed(2)}
+                </div>
+            `;
+            html += '</div>';
+            
+            resumenDiv.innerHTML = html;
+            btnEnviar.style.display = 'inline-block';
+        }
+
+        function eliminarProducto(index) {
+            carritoComandas.splice(index, 1);
+            actualizarResumenPedido();
+            actualizarMesas();
+            actualizarMesasComandas();
+            addDebugLog(`🗑️ Producto eliminado del índice ${index}`);
+        }
+
+        function enviarCocina() {
+            if (carritoComandas.length === 0) {
+                alert('⚠️ No hay productos para enviar');
+                return;
+            }
+            
+            // Verificar permisos granulares
+            if (!tienePermiso('gestionarCocina')) {
+                alert('⚠️ No tienes permisos para enviar pedidos a cocina');
+                return;
+            }
+            
+            // Enviar todos los productos a cocina
+            const productosEnviados = carritoComandas.length;
+            const mesasOrigen = new Set(carritoComandas.map(c => c.mesa)).size;
+            carritoComandas.forEach(item => {
+                pedidosCocina.push({
+                    ...item,
+                    estado: 'pendiente',
+                    timestamp: new Date()
+                });
+            });
+            
+            // Limpiar carrito
+            carritoComandas = [];
+            
+            // Sonido de pedidos enviados a cocina
+            sonidoEnviarCocina();
+            
+            actualizarResumenPedido();
+            actualizarVistaCocina();
+            actualizarMesas();
+            actualizarMesasComandas();
+            actualizarMesasCocina();
+            actualizarDashboard();
+            
+            alert(`✅ ${productosEnviados} productos enviados a cocina`);
+            addDebugLog(`🍳 ${productosEnviados} productos enviados a cocina desde ${mesasOrigen} mesas`);
+        }
+
+        // ============ ACTUALIZACIÓN DE MESAS EN COMANDAS ============
+        function actualizarMesasComandas() {
+            const grid = document.getElementById('mesasGridComandas');
+            if (!grid) return;
+            
+            grid.innerHTML = '';
+            mesas.forEach(mesa => {
+                const mesaDiv = document.createElement('div');
+                mesaDiv.className = `mesa-card mesa-${mesa.estado}`;
+                
+                const platos = obtenerPlatosDeMesa(mesa.numero);
+                let platosHtml = '';
+                
+                if (platos.length > 0) {
+                    platosHtml = '<div style="margin-top: 8px; padding: 4px; background: rgba(255,255,255,0.1); border-radius: 4px; max-height: 80px; overflow-y: auto;">';
+                    platos.forEach(plato => {
+                        const acotacionesText = plato.acotaciones ? `<br><small style="color: #ffeb3b;">📝 ${plato.acotaciones}</small>` : '';
+                        platosHtml += `<div style="font-size: 0.7rem; margin-bottom: 2px;">🍽️ ${plato.cantidad}x ${plato.nombre}${acotacionesText}</div>`;
+                    });
+                    platosHtml += '</div>';
+                }
+                
+                mesaDiv.innerHTML = `
+                    <div>
+                        <div style="font-size: 1.5rem; margin-bottom: 5px;">${mesa.numero}</div>
+                        <div style="font-size: 0.8rem; text-transform: capitalize;">${mesa.estado}</div>
+                        ${platosHtml}
+                    </div>
+                `;
+                mesaDiv.onclick = () => seleccionarMesa(mesa.numero);
+                grid.appendChild(mesaDiv);
+            });
+            
+            addDebugLog(`📋 Vista de mesas actualizada en comandas`);
+        }
+
+        // ============ ACTUALIZACIÓN DE MESAS EN COCINA ============
+        function actualizarMesasCocina() {
+            const grid = document.getElementById('mesasGridCocina');
+            if (!grid) return;
+            
+            grid.innerHTML = '';
+            mesas.forEach(mesa => {
+                const mesaDiv = document.createElement('div');
+                mesaDiv.className = `mesa-card mesa-${mesa.estado}`;
+                
+                const platos = obtenerPlatosDeMesa(mesa.numero);
+                let platosHtml = '';
+                
+                if (platos.length > 0) {
+                    platosHtml = '<div style="margin-top: 8px; padding: 4px; background: rgba(255,255,255,0.1); border-radius: 4px; max-height: 80px; overflow-y: auto;">';
+                    platos.forEach(plato => {
+                        const acotacionesText = plato.acotaciones ? `<br><small style="color: #ffeb3b;">📝 ${plato.acotaciones}</small>` : '';
+                        platosHtml += `<div style="font-size: 0.7rem; margin-bottom: 2px;">🍽️ ${plato.cantidad}x ${plato.nombre}${acotacionesText}</div>`;
+                    });
+                    platosHtml += '</div>';
+                }
+                
+                mesaDiv.innerHTML = `
+                    <div>
+                        <div style="font-size: 1.5rem; margin-bottom: 5px;">${mesa.numero}</div>
+                        <div style="font-size: 0.8rem; text-transform: capitalize;">${mesa.estado}</div>
+                        ${platosHtml}
+                    </div>
+                `;
+                mesaDiv.onclick = () => seleccionarMesa(mesa.numero);
+                grid.appendChild(mesaDiv);
+            });
+            
+            addDebugLog(`🍳 Vista de mesas actualizada en cocina`);
+        }
+
+        // ============ SISTEMA DE COCINA ============
+        function actualizarVistaCocina() {
+            const pedidosDiv = document.getElementById('pedidosCocina');
+            if (!pedidosDiv) return;
+            
+            if (pedidosCocina.length === 0) {
+                pedidosDiv.innerHTML = `
+                    <div style="color: var(--text-muted); font-style: italic; text-align: center; padding: 2rem;">
+                        No hay pedidos en cocina
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '';
+            pedidosCocina.forEach((pedido, index) => {
+                if (pedido.estado === 'pendiente') {
+                    const acotacionesText = pedido.acotaciones ? `<br><small style="color: var(--warning-color); font-style: italic;">📝 ${pedido.acotaciones}</small>` : '';
+                    html += `
+                        <div style="background: white; padding: 15px; margin-bottom: 10px; border-radius: 8px; border-left: 4px solid var(--warning-color); box-shadow: var(--shadow);">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <strong>🪑 Mesa ${pedido.mesa}</strong> - ${pedido.nombre}
+                                    <br><small style="color: var(--text-muted);">
+                                        Cantidad: ${pedido.cantidad} | Subcategoría: ${pedido.subcategoria} | $${pedido.precioTotal.toFixed(2)}
+                                    </small>
+                                    ${acotacionesText}
+                                    <br><small style="color: var(--neutral-500);">🕐 ${pedido.timestamp.toLocaleTimeString()}</small>
+                                </div>
+                                <button onclick="marcarPedidoListo(${index})" class="btn btn-success" style="font-size: 0.9rem; padding: 8px 16px;">
+                                    ✅ Marcar Listo
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+            
+            pedidosDiv.innerHTML = html || `
+                <div style="color: var(--text-muted); font-style: italic; text-align: center; padding: 2rem;">
+                    No hay pedidos pendientes
+                </div>
+            `;
+            
+            addDebugLog(`🍳 Vista de cocina actualizada: ${pedidosCocina.filter(p => p.estado === 'pendiente').length} pedidos pendientes`);
+        }
+
+        function marcarPedidoListo(index) {
+            const pedido = pedidosCocina[index];
+            if (!pedido || pedido.estado !== 'pendiente') return;
+            
+            // Verificar permisos granulares
+            if (!tienePermiso('gestionarCocina')) {
+                alert('⚠️ No tienes permisos para marcar pedidos como listos');
+                return;
+            }
+            
+            pedido.estado = 'listo';
+            pedido.timestampListo = new Date();
+            
+            // Sonido de pedido listo
+            sonidoPedidoListo();
+            
+            // Verificar si todos los pedidos de la mesa están listos
+            const pedidosMesa = pedidosCocina.filter(p => p.mesa === pedido.mesa);
+            const todosListos = pedidosMesa.every(p => p.estado === 'listo');
+            
+            if (todosListos) {
+                // Enviar mesa completa a cuentas
+                enviarMesaACuentas(pedido.mesa);
+                
+                // Actualizar estado de la mesa
+                const mesaObj = mesas.find(m => m.numero === pedido.mesa);
+                if (mesaObj) {
+                    mesaObj.estado = 'libre';
+                }
+            }
+            
+            actualizarVistaCocina();
+            actualizarVistaCuentas();
+            actualizarMesas();
+            actualizarMesasCocina();
+            actualizarDashboard();
+            
+            addDebugLog(`✅ Pedido marcado como listo - Mesa ${pedido.mesa}`);
+        }
+
+        // ============ SISTEMA DE CUENTAS ============
+        function enviarMesaACuentas(numeroMesa) {
+            const pedidosMesa = pedidosCocina.filter(p => p.mesa === numeroMesa && p.estado === 'listo');
+            
+            if (pedidosMesa.length === 0) return;
+            
+            let totalMesa = 0;
+            pedidosMesa.forEach(pedido => {
+                totalMesa += pedido.precioTotal;
+            });
+            
+            const cuenta = {
+                mesa: numeroMesa,
+                pedidos: pedidosMesa,
+                total: totalMesa,
+                timestamp: new Date(),
+                estado: 'pendiente'
+            };
+            
+            cuentasPendientes.push(cuenta);
+            
+            // Limpiar pedidos de la mesa
+            pedidosCocina = pedidosCocina.filter(p => p.mesa !== numeroMesa);
+            
+            // Actualizar estado de mesa a 'activa' (mantiene ocupación hasta cobrar)
+            const mesaObj = mesas.find(m => m.numero === numeroMesa);
+            if (mesaObj) {
+                mesaObj.estado = 'activa';
+                addDebugLog(`🪑 Mesa ${numeroMesa} actualizada a estado: activa (cuenta pendiente)`);
+            }
+            
+            // Sonido de mesa enviada a cuentas
+            sonidoMesaCuenta();
+            
+            // Actualizar vistas
+            actualizarVistaCuentas();
+            actualizarMesas();
+            actualizarMesasComandas();
+            actualizarMesasCocina();
+            actualizarDashboard();
+            
+            addDebugLog(`💰 Mesa ${numeroMesa} enviada a cuentas - Total: $${totalMesa.toFixed(2)}. Mesa permanece ocupada.`);
+        }
+
+        function actualizarVistaCuentas() {
+            const cuentasDiv = document.getElementById('cuentasPendientes');
+            if (!cuentasDiv) return;
+            
+            if (cuentasPendientes.length === 0) {
+                cuentasDiv.innerHTML = `
+                    <div style="color: var(--text-muted); font-style: italic; text-align: center; padding: 2rem;">
+                        No hay cuentas pendientes
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '';
+            let totalVentas = 0;
+            
+            cuentasPendientes.forEach((cuenta, index) => {
+                totalVentas += cuenta.total;
+                html += `
+                    <div style="background: white; padding: 15px; margin-bottom: 15px; border-radius: 8px; box-shadow: var(--shadow);">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <h4 style="margin: 0; color: var(--primary-color);">🪑 Mesa ${cuenta.mesa}</h4>
+                            <span class="badge badge-warning">${cuenta.estado}</span>
+                        </div>
+                        
+                        <div style="margin-bottom: 10px;">
+                            ${cuenta.pedidos.map(pedido => `
+                                <div style="display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid var(--neutral-200);">
+                                    <span>${pedido.cantidad}x ${pedido.nombre}</span>
+                                    <span>$${pedido.precioTotal.toFixed(2)}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                        
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 2px solid var(--primary-color);">
+                            <strong style="font-size: 1.1rem;">Total:</strong>
+                            <strong style="font-size: 1.1rem; color: var(--primary-color);">$${cuenta.total.toFixed(2)}</strong>
+                        </div>
+                        
+                        <div style="margin-top: 15px; text-align: right;">
+                            <button onclick="cobrarCuenta(${index})" class="btn btn-success">💰 Cobrar</button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            cuentasDiv.innerHTML = html;
+            
+            // Actualizar total de ventas
+            ventasHoy = totalVentas;
+            actualizarDashboard();
+            
+            addDebugLog(`💰 Vista de cuentas actualizada: ${cuentasPendientes.length} cuentas pendientes`);
+        }
+
+        function cobrarCuenta(index) {
+            const cuenta = cuentasPendientes[index];
+            if (!cuenta) return;
+            
+            // Verificar permisos granulares
+            if (!tienePermiso('gestionarCuentas')) {
+                alert('⚠️ No tienes permisos para cobrar cuentas');
+                return;
+            }
+            
+            // NUEVA FUNCIONALIDAD: Selección de método de pago por número
+            const opcion = prompt(`💰 Método de pago para Mesa ${cuenta.mesa} ($${cuenta.total.toFixed(2)}):\n1. Efectivo\n2. Transferencia\n\nIngresa el número de tu opción (1 o 2):`);
+            
+            if (!opcion) {
+                addDebugLog('⚠️ Cobro cancelado - No se seleccionó método de pago');
+                return;
+            }
+            
+            const opcionNum = parseInt(opcion.trim());
+            let metodo;
+            
+            if (opcionNum === 1) {
+                metodo = 'efectivo';
+            } else if (opcionNum === 2) {
+                metodo = 'transferencia';
+            } else {
+                alert('⚠️ Opción inválida. Use: 1 (Efectivo) o 2 (Transferencia)');
+                addDebugLog(`⚠️ Opción de pago inválida: ${opcion}`);
+                return;
+            }
+            
+            if (confirm(`¿Confirmas el cobro de la Mesa ${cuenta.mesa} por $${cuenta.total.toFixed(2)} usando ${metodo.toUpperCase()}?`)) {
+                cuenta.estado = 'pagada';
+                cuenta.timestampPago = new Date();
+                cuenta.metodoPago = metodo;
+                
+                // Remover de pendientes y agregar a estadísticas
+                transaccionesHoy += 1;
+                ventasHoy += cuenta.total;
+                
+                // CORRECCIÓN: Actualizar estado de mesa a 'libre' al cobrar
+                const mesaObj = mesas.find(m => m.numero === cuenta.mesa);
+                if (mesaObj) {
+                    mesaObj.estado = 'libre';
+                    addDebugLog(`🪑 Mesa ${cuenta.mesa} actualizada a estado: libre`);
+                }
+                
+                // Remover cuenta del array después de cobrar
+                cuentasPendientes.splice(index, 1);
+                
+                // Actualizar todas las vistas
+                actualizarVistaCuentas();
+                actualizarMesas();
+                actualizarMesasComandas();
+                actualizarMesasCocina();
+                actualizarDashboard();
+                
+                alert(`✅ Cuenta de Mesa ${cuenta.mesa} cobrada exitosamente con ${metodo.toUpperCase()}!`);
+                
+                // Sonido de cobro exitoso
+                sonidoCobroExitoso();
+                
+                addDebugLog(`💰 Cuenta Mesa ${cuenta.mesa} cobrada: $${cuenta.total.toFixed(2)} por ${metodo}. Mesa liberada.`);
+            }
+        }
+
+        // ============ SISTEMA DE MENÚ ============
+        function seleccionarDia(dia) {
+            diaSeleccionado = dia;
+            
+            // Actualizar tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            actualizarVistaDia(dia);
+            addDebugLog(`📅 Día seleccionado: ${dia}`);
+        }
+
+        function actualizarVistaDia(dia) {
+            const titulo = document.getElementById('tituloDia');
+            const tituloItems = document.getElementById('tituloItems');
+            const itemsDiv = document.getElementById('itemsMenuDia');
+            
+            if (titulo) titulo.textContent = `Configuración del Menú - ${dia.charAt(0).toUpperCase() + dia.slice(1)}`;
+            if (tituloItems) tituloItems.textContent = `Items del Menú - ${dia.charAt(0).toUpperCase() + dia.slice(1)}`;
+            
+            if (!itemsDiv) return;
+            
+            const items = menuSemanal[dia];
+            let html = '';
+            
+            ['desayuno', 'almuerzo', 'cena'].forEach(categoria => {
+                const itemsCategoria = items[categoria];
+                html += `
+                    <div class="panel" style="margin-bottom: 15px;">
+                        <div class="panel-header" style="text-transform: capitalize;">${categoria}</div>
+                        <div class="panel-body">
+                `;
+                
+                if (itemsCategoria.length === 0) {
+                    html += '<p style="color: var(--neutral-600); font-style: italic;">No hay items en esta categoría</p>';
+                } else {
+                    html += '<div style="max-height: 200px; overflow-y: auto;">';
+                    itemsCategoria.forEach((item, index) => {
+                        html += `
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--neutral-200);">
+                                <div>
+                                    <strong>${item.nombre}</strong>
+                                    <br><small style="color: var(--neutral-600);">
+                                        💰 $${item.precio.toFixed(2)} | 🏷️ ${item.subcategoria} | 📦 Stock: ${item.stock}
+                                    </small>
+                                </div>
+                                <button onclick="eliminarItemMenu('${dia}', '${categoria}', ${index})" class="btn btn-danger" style="font-size: 0.8rem; padding: 4px 8px;">❌</button>
+                            </div>
+                        `;
+                    });
+                    html += '</div>';
+                }
+                
+                html += '</div></div>';
+            });
+            
+            itemsDiv.innerHTML = html;
+        }
+
+        function agregarItemMenu(categoria) {
+            const nombre = document.getElementById(`nombre${categoria.charAt(0).toUpperCase() + categoria.slice(1)}`).value;
+            const precio = parseFloat(document.getElementById(`precio${categoria.charAt(0).toUpperCase() + categoria.slice(1)}`).value);
+            const subcategoria = document.getElementById(`subcategoria${categoria.charAt(0).toUpperCase() + categoria.slice(1)}`).value || 'general';
+            const stock = parseInt(document.getElementById(`stock${categoria.charAt(0).toUpperCase() + categoria.slice(1)}`).value) || 0;
+            
+            if (!nombre || isNaN(precio) || precio <= 0) {
+                alert('⚠️ Por favor completa todos los campos correctamente');
+                return;
+            }
+            
+            // Verificar permisos granulares
+            if (!tienePermiso('gestionarPermisos')) {
+                alert('⚠️ No tienes permisos para agregar items al menú');
+                return;
+            }
+            
+            const item = {
+                id: Date.now() + Math.random(),
+                nombre: nombre,
+                precio: precio,
+                subcategoria: subcategoria,
+                stock: stock
+            };
+            
+            menuSemanal[diaSeleccionado][categoria].push(item);
+            
+            // Limpiar campos
+            document.getElementById(`nombre${categoria.charAt(0).toUpperCase() + categoria.slice(1)}`).value = '';
+            document.getElementById(`precio${categoria.charAt(0).toUpperCase() + categoria.slice(1)}`).value = '';
+            document.getElementById(`subcategoria${categoria.charAt(0).toUpperCase() + categoria.slice(1)}`).value = '';
+            document.getElementById(`stock${categoria.charAt(0).toUpperCase() + categoria.slice(1)}`).value = '';
+            
+            actualizarVistaDia(diaSeleccionado);
+            guardarMenuSemanal();
+            cargarProductosDelMenu();
+            
+            alert(`✅ Item agregado al menú de ${diaSeleccionado} - ${categoria}`);
+            addDebugLog(`🍽️ Item agregado: ${nombre} (${subcategoria}) - $${precio}`);
+        }
+
+        function eliminarItemMenu(dia, categoria, index) {
+            const item = menuSemanal[dia][categoria][index];
+            if (confirm(`¿Estás seguro de eliminar "${item.nombre}" del menú?`)) {
+                menuSemanal[dia][categoria].splice(index, 1);
+                actualizarVistaDia(dia);
+                guardarMenuSemanal();
+                cargarProductosDelMenu();
+                
+                addDebugLog(`🗑️ Item eliminado: ${item.nombre}`);
+            }
+        }
+
+        function obtenerMenuDelDia() {
+            const hoy = new Date().getDay();
+            const dias = ['domingo', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado'];
+            const diaActual = dias[hoy];
+            
+            return menuSemanal[diaActual] || { desayuno: [], almuerzo: [], cena: [] };
+        }
+
+        // ============ PERSISTENCIA ============
+        function guardarMenuSemanal() {
+            localStorage.setItem('fenix_menu_semanal', JSON.stringify(menuSemanal));
+            addDebugLog('💾 Menú semanal guardado');
+        }
+
+        function cargarMenuSemanal() {
+            try {
+                const menuGuardado = localStorage.getItem('fenix_menu_semanal');
+                if (menuGuardado) {
+                    menuSemanal = JSON.parse(menuGuardado);
+                    addDebugLog('📂 Menú semanal cargado desde localStorage');
+                }
+            } catch (error) {
+                console.error('Error cargando menú:', error);
+                addDebugLog('❌ Error cargando menú semanal');
+            }
+        }
+
+        // ============ DASHBOARD ============
+        function actualizarDashboard() {
+            const mesasActivas = mesas.filter(m => m.estado === 'activa').length;
+            const pedidosEnCocina = pedidosCocina.filter(p => p.estado === 'pendiente').length;
+            
+            document.getElementById('totalMesasActivas').textContent = mesasActivas;
+            document.getElementById('totalPedidosCocina').textContent = pedidosEnCocina;
+            document.getElementById('totalVentas').textContent = `$${ventasHoy.toFixed(2)}`;
+            
+            addDebugLog(`📊 Dashboard actualizado - Mesas activas: ${mesasActivas}, Pedidos en cocina: ${pedidosEnCocina}`);
+        }
+
+        // ============ TEMAS ============
+        function cambiarTema(temaParam) {
+            let tema;
+            
+            if (temaParam) {
+                // Si se proporciona un parámetro (desde botones)
+                tema = temaParam;
+            } else {
+                // Si no, obtener del select (legacy)
+                tema = document.getElementById('temaSelect').value;
+            }
+            
+            // Remover todas las clases de tema
+            document.body.className = document.body.className.replace(/theme-\w+|blue-theme|purple-theme|orange-theme|pink-theme|dark-theme/g, '');
+            
+            // Aplicar nuevo tema según el parámetro
+            switch (tema) {
+                case 'verde':
+                    // Tema verde por defecto (ya está en :root)
+                    break;
+                case 'azul':
+                    document.body.classList.add('blue-theme');
+                    break;
+                case 'purpura':
+                    document.body.classList.add('purple-theme');
+                    break;
+                case 'naranja':
+                    document.body.classList.add('orange-theme');
+                    break;
+                case 'rosa':
+                    document.body.classList.add('pink-theme');
+                    break;
+                case 'dark':
+                    document.body.classList.add('dark-theme');
+                    break;
+                default:
+                    console.warn('Tema no reconocido:', tema);
+                    return;
+            }
+            
+            // Actualizar select si existe
+            const temaSelect = document.getElementById('temaSelect');
+            if (temaSelect) {
+                temaSelect.value = tema;
+            }
+            
+            // Guardar preferencia
+            localStorage.setItem('fenix_tema', tema);
+            addDebugLog(`🎨 Tema cambiado a: ${tema}`);
+        }
+
+        function cargarTema() {
+            const temaGuardado = localStorage.getItem('fenix_tema') || 'verde';
+            cambiarTema(temaGuardado);
+        }
+
+        // ============ GESTIÓN DE HISTORIAL Y DATOS ============
+        function eliminarHistorialDia() {
+            if (!tienePermiso('gestionarPermisos')) {
+                alert('⚠️ No tienes permisos para eliminar historial');
+                return;
+            }
+
+            if (confirm('¿Estás seguro de eliminar el historial del día actual? Esta acción no se puede deshacer.')) {
+                ventasHoy = 0;
+                transaccionesHoy = 0;
+                limpiarDatosInformes();
+                
+                // Actualizar vistas
+                actualizarDashboard();
+                actualizarVistaInformes();
+                
+                addDebugLog('📅 Historial del día eliminado');
+                alert('✅ Historial del día eliminado exitosamente');
+            }
+        }
+
+        function eliminarHistorialSemanal() {
+            if (!tienePermiso('gestionarPermisos')) {
+                alert('⚠️ No tienes permisos para eliminar historial');
+                return;
+            }
+
+            if (confirm('¿Estás seguro de eliminar TODO el historial semanal? Esta acción no se puede deshacer.')) {
+                ventasHoy = 0;
+                transaccionesHoy = 0;
+                limpiarDatosInformes();
+                
+                // Limpiar datos de rendimiento por hora y estadísticas detalladas
+                localStorage.removeItem('fenix_estadisticas_semanal');
+                localStorage.removeItem('fenix_rendimiento_hora');
+                
+                // Actualizar vistas
+                actualizarDashboard();
+                actualizarVistaInformes();
+                
+                addDebugLog('📆 Historial semanal eliminado');
+                alert('✅ Historial semanal eliminado exitosamente');
+            }
+        }
+
+        function limpiarDatosInformes() {
+            // Limpiar datos específicos de informes y gráficos
+            const elementos = [
+                'mesasChartData',
+                'categoriasChartData', 
+                'tablaRendimiento',
+                'mesaTop',
+                'productoTop',
+                'tiempoPromedio'
+            ];
+            
+            elementos.forEach(id => {
+                const elemento = document.getElementById(id);
+                if (elemento) {
+                    elemento.innerHTML = '';
+                }
+            });
+            
+            // Actualizar contadores principales
+            const ventasTotal = document.getElementById('ventasTotal');
+            const mesasActivasTotal = document.getElementById('mesasActivasTotal');
+            const pedidosTotales = document.getElementById('pedidosTotales');
+            const transaccionesTotal = document.getElementById('transaccionesTotal');
+            
+            if (ventasTotal) ventasTotal.textContent = '$0.00';
+            if (mesasActivasTotal) mesasActivasTotal.textContent = '0';
+            if (pedidosTotales) pedidosTotales.textContent = '0';
+            if (transaccionesTotal) transaccionesTotal.textContent = '0';
+            
+            addDebugLog('🗑️ Datos de informes limpiados');
+        }
+
+        function restablecerTodosLosDatos() {
+            if (!tienePermiso('gestionarPermisos')) {
+                alert('⚠️ No tienes permisos para restablecer el sistema');
+                return;
+            }
+
+            const confirmacion = prompt('⚠️ ADVERTENCIA: Esta acción eliminará TODOS los datos del sistema.\\n\\nPara confirmar, escribe "RESTABLECER":');
+            
+            if (confirmacion !== 'RESTABLECER') {
+                if (confirmacion) {
+                    alert('❌ Confirmación incorrecta. Operación cancelada.');
+                }
+                addDebugLog('⚠️ Restablecimiento cancelado - Confirmación incorrecta');
+                return;
+            }
+
+            if (confirm('¿Confirmas que quieres RESTABLECER COMPLETAMENTE el sistema?\\n\\nEsta acción eliminará:\\n• Todos los pedidos\\n• Todas las cuentas\\n• Todo el historial de ventas\\n• Todas las configuraciones de menú\\n• Todas las estadísticas\\n\\nNO se puede deshacer.')) {
+                
+                // Limpiar todas las variables del sistema
+                carritoComandas = [];
+                pedidosCocina = [];
+                cuentasPendientes = [];
+                ventasHoy = 0;
+                transaccionesHoy = 0;
+                sistemaReseteado = true;
+                
+                // Restablecer todas las mesas a 'libre'
+                mesas = Array.from({length: 12}, (_, i) => ({ numero: i + 1, estado: 'libre' }));
+                
+                // Limpiar localStorage del sistema (mantener configuraciones de usuario)
+                const temaGuardado = localStorage.getItem('fenix_tema');
+                const sonidosGuardados = localStorage.getItem('fenix_sonidos_config');
+                const permisosGuardados = localStorage.getItem('fenix_permisos_usuario');
+                
+                localStorage.clear();
+                
+                // Restaurar configuraciones esenciales
+                if (temaGuardado) localStorage.setItem('fenix_tema', temaGuardado);
+                if (sonidosGuardados) localStorage.setItem('fenix_sonidos_config', sonidosGuardados);
+                if (permisosGuardados) localStorage.setItem('fenix_permisos_usuario', permisosGuardados);
+                
+                // Limpiar datos de informes
+                limpiarDatosInformes();
+                
+                // Actualizar todas las vistas
+                actualizarMesas();
+                actualizarMesasComandas();
+                actualizarMesasCocina();
+                actualizarVistaCocina();
+                actualizarVistaCuentas();
+                actualizarDashboard();
+                actualizarVistaInformes();
+                actualizarVistaDia(diaSeleccionado);
+                
+                // Recargar configuración de sonidos
+                cargarConfiguracionSonidos();
+                actualizarCheckboxesSonidos();
+                
+                addDebugLog('🔄 Sistema restablecido completamente a fábrica');
+                alert('✅ Sistema restablecido a configuración de fábrica exitosamente\\n\\nNota: Las configuraciones de tema y sonidos se mantuvieron.');
+            }
+        }
+
+        // ============ MONITOREO DE FIREBASE ============
+        function actualizarEstadoFirebase() {
+            const estadoElement = document.getElementById('firebaseEstado');
+            const statusElement = document.getElementById('firebaseStatus');
+            
+            if (!estadoElement || !statusElement) return;
+            
+            try {
+                if (window.db && window.firebase) {
+                    // Probar conexión con Firebase
+                    window.db.collection('test').get().then(() => {
+                        estadoElement.textContent = 'Conectado';
+                        estadoElement.style.color = 'var(--success-color)';
+                        statusElement.querySelector('div div:last-child').textContent = '✅';
+                        addDebugLog('🔥 Firebase: Estado conectado');
+                    }).catch(() => {
+                        throw new Error('Firebase no disponible');
+                    });
+                } else {
+                    throw new Error('Firebase no inicializado');
+                }
+            } catch (error) {
+                estadoElement.textContent = 'Desconectado';
+                estadoElement.style.color = 'var(--danger-color)';
+                statusElement.querySelector('div div:last-child').textContent = '❌';
+                addDebugLog(`🔥 Firebase: Error - ${error.message}`);
+            }
+        }
+
+        // ============ INICIALIZACIÓN ============
+        document.addEventListener('DOMContentLoaded', function() {
+            cargarTema();
+            actualizarEstadoFirebase();
+            
+            // Actualizar estado de Firebase cada 30 segundos
+            setInterval(actualizarEstadoFirebase, 30000);
+            
+            hideLoader();
+        });
+
+        // Event listeners para presionar Enter en login
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && document.getElementById('loginContainer').style.display !== 'none') {
+                login();
+            }
+        });
+    </script>
+    
+    <!-- PWA GUARDIAN - Service Worker Registration -->
+    <script>
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+            navigator.serviceWorker.register('./sw.js')
+                .then(function(registration) {
+                    console.log('✅ FENIX PWA: Service Worker registrado');
+                })
+                .catch(function(error) {
+                    console.log('⚠️ FENIX PWA: Error en registro', error);
+                });
+        });
+    }
+    </script>
+</body>
+</html>
